@@ -81,13 +81,21 @@ class DatabaseManager:
             # Общее количество фильмов
             cur.execute("SELECT COUNT(*) FROM movies")
             total_movies = cur.fetchone()[0]
+
+            cur.execute("SELECT COUNT(*) FROM genres")
+            total_genres = cur.fetchone()[0]
+
+            cur.execute("SELECT COUNT(*) FROM movies WHERE vote_average > 5")
+            rating1 = cur.fetchone()[0]
     
         return {
             'total_movies': total_movies,
+            'total_genres' : total_genres,
+            'movie>5' : rating1
             }
     
     def _movie_to_dict(self, movie_row: tuple):
-        #Преобразование кортежа из БД в словарь с обработкой NULL значений
+        
         if not movie_row:
             return None
         
@@ -118,13 +126,13 @@ class MovieBot:
     def add_to_favorites(self, user_id, movie_id):
         return self.db.add_to_favorites(user_id, movie_id)
     
-    def get_user_favorites(self, user_id: int):
+    def get_user_favorites(self, user_id):
         return self.db.get_user_favorites(user_id)
     
     def get_random_movie(self):
         return self.db.get_random_movie()
     
-    def search_movie_by_title(self, title: str):
+    def search_movie_by_title(self, title):
         return self.db.search_movie_by_title(title)
     
     def get_stats(self):
