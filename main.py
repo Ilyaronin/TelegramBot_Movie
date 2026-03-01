@@ -89,6 +89,8 @@ def show_stats(message):
 📊 Статистика бота:
 
 🎬 Всего фильмов: {stats['total_movies']}
+🏆 Всего жанров: {stats['total_genres']}
+✨ Фильмов с рейтингом выше 5: {stats['movie>5']}
 """
 
     
